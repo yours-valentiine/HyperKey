@@ -25,7 +25,7 @@ HotKeyBox(
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation("io.github.yoursvalentiine:hyperkey:0.2.0-beta02")
+    implementation("io.github.yoursvalentiine:hyperkey:0.2.0-beta03")
 }
 ```
 

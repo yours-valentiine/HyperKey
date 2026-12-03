@@ -5,6 +5,10 @@ product:
 dependencies:
   - $compose.foundation: exported
 
+repositories:
+  - url: mavenLocal
+    publish: true
+
 settings:
   kotlin:
     version: 2.4.10
@@ -14,3 +18,24 @@ settings:
     compileSdk: 36
   compose:
     enabled: true
+  publishing:
+    enabled: true
+    group: io.github.yoursvalentiine
+    artifactId: hyperkey
+    version: 0.2.0-beta03
+    mavenCentral: enabled
+    signArtifacts: true
+    publishSources: true
+    pom:
+      name: HyperKey
+      description: A Kotlin DSL for declarative keyboard shortcut handling in Compose Multiplatform
+      url: https://github.com/yours-valentiine/HyperKey
+      licenses:
+        - name: BSD 3-Clause License
+          url: https://opensource.org/license/bsd-3-clause
+      developers:
+        - id: yours.valentiine
+          name: yours.valentiine
+      scm:
+        url: https://github.com/yours-valentiine/HyperKey
+        connection: https://github.com/yours-valentiine/HyperKey.git

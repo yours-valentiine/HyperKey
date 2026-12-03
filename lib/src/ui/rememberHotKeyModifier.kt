@@ -27,7 +27,7 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package io.github.yoursvalentiine.hyperkey.ui
+package ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,8 +36,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.onPreviewKeyEvent
-import io.github.yoursvalentiine.hyperkey.scope.HotKeyScope
-import io.github.yoursvalentiine.hyperkey.utils.HotKeyMatcher
+import scope.HotKeyScope
+import utils.HotKeyMatcher
 
 @Composable
 fun rememberHotKeyModifier(

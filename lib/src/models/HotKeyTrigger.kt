@@ -27,64 +27,20 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package io.github.yoursvalentiine.hyperkey.models
+package models
 
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
-import io.github.yoursvalentiine.hyperkey.scope.Pressed
 
-sealed class KeyModifier {
-    operator fun plus(key: Key): RawChord =
-        RawChord(keys = setOf(key), modifiers = setOf(this))
+sealed interface HotKeyTrigger {
 
-    operator fun plus(mod: KeyModifier): RawChord =
-        RawChord(keys = emptySet(), modifiers = setOf(this, mod))
+    data class Chord(
+        val keys: Set<Key>,
+        val modifiers: Set<KeyModifier>,
+        val eventType: KeyEventType
+    ) : HotKeyTrigger
 
-    internal fun KeyModifier.asChord(eventType: KeyEventType) = HotKeyTrigger.Chord(
-        keys = emptySet(),
-        modifiers = setOf(this),
-        eventType = eventType
-    )
-
-    infix fun andThen(key: Key): RawSequence =
-        RawSequence(
-            previewChord = listOf(
-                this.asChord(eventType = Pressed)
-            ),
-            keys = setOf(key),
-            modifiers = emptySet()
-        )
-
-
-    infix fun andThen(mod: KeyModifier): RawSequence =
-        RawSequence(
-            previewChord = listOf(
-                this.asChord(eventType = Pressed)
-            ),
-            keys = emptySet(),
-            modifiers = setOf(mod)
-        )
-
-    infix fun andThen(chord: RawChord): RawSequence =
-        RawSequence(
-            previewChord = listOf(
-                this.asChord(eventType = Pressed)
-            ),
-            keys = chord.keys,
-            modifiers = chord.modifiers
-        )
-
-    open fun expand(): Set<KeyModifier> = setOf(this)
+    data class Sequence(
+        val chords: List<Chord>
+    ) : HotKeyTrigger
 }
-
-object Ctrl : KeyModifier()
-object Alt : KeyModifier()
-object Shift : KeyModifier()
-object Meta : KeyModifier()
-
-object Hyper : KeyModifier() {
-    override fun expand(): Set<KeyModifier> = setOf(Ctrl, Alt, Shift, Meta)
-}
-
-fun Set<KeyModifier>.expand(): Set<KeyModifier> =
-    flatMap { it.expand() }.toSet()

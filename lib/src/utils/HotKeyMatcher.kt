@@ -27,16 +27,16 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package io.github.yoursvalentiine.hyperkey.utils
+package utils
 
 import androidx.compose.ui.input.key.*
-import io.github.yoursvalentiine.hyperkey.models.Alt
-import io.github.yoursvalentiine.hyperkey.models.Ctrl
-import io.github.yoursvalentiine.hyperkey.models.HotKey
-import io.github.yoursvalentiine.hyperkey.models.HotKeyTrigger
-import io.github.yoursvalentiine.hyperkey.models.Meta
-import io.github.yoursvalentiine.hyperkey.models.Shift
-import io.github.yoursvalentiine.hyperkey.models.expand
+import models.Alt
+import models.Ctrl
+import models.HotKey
+import models.HotKeyTrigger
+import models.Meta
+import models.Shift
+import models.expand
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 

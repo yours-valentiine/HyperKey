@@ -27,9 +27,9 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package io.github.yoursvalentiine.hyperkey.models
+package models
 
-import io.github.yoursvalentiine.hyperkey.scope.Action
+import scope.Action
 
 data class HotKey(
     val trigger: HotKeyTrigger,

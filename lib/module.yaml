@@ -1,0 +1,16 @@
+product:
+  type: kmp/lib
+  platforms: [ jvm, android ]
+
+dependencies:
+  - $compose.foundation: exported
+
+settings:
+  kotlin:
+    version: 2.4.10
+  android:
+    namespace: "io.github.yoursvalentiine"
+    minSdk: 24
+    compileSdk: 36
+  compose:
+    enabled: true

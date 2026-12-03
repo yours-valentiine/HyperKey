@@ -27,38 +27,48 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package io.github.yoursvalentiine.hyperkey.ui
+package models
 
-import androidx.compose.foundation.focusable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import io.github.yoursvalentiine.hyperkey.scope.HotKeyScope
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import scope.Pressed
 
-@Composable
-fun HotKeyBox(
-    modifier: Modifier = Modifier,
-    focusRequester: FocusRequester = remember { FocusRequester() },
-    hotkeys: HotKeyScope.() -> Unit,
-    content: @Composable BoxScope.() -> Unit
-) {
-    Box(
-        modifier = modifier.then(
-            Modifier
-                .focusRequester(focusRequester)
-                .focusable()
-                .onHotKey(modifier = rememberHotKeyModifier(hotkeys = hotkeys))
-        )
-    ) {
-        content()
-    }
+operator fun Key.plus(key: Key): RawChord =
+    RawChord(
+        keys = setOf(this, key),
+        modifiers = emptySet()
+    )
 
-    LaunchedEffect(Unit) {
-        focusRequester.requestFocus()
-    }
-}
+operator fun Key.plus(mod: KeyModifier): RawChord =
+    RawChord(keys = setOf(this), modifiers = setOf(mod))
+
+infix fun Key.andThen(key: Key) = RawSequence(
+    previewChord = listOf(
+        this.asChord(eventType = Pressed)
+    ),
+    keys = setOf(key),
+    modifiers = emptySet()
+)
+
+infix fun Key.andThen(mod: KeyModifier) = RawSequence(
+    previewChord = listOf(
+        this.asChord(eventType = Pressed)
+    ),
+    keys = emptySet(),
+    modifiers = setOf(mod)
+)
+
+infix fun Key.andThen(chord: RawChord) =
+    RawSequence(
+        previewChord = listOf(
+            this.asChord(eventType = Pressed)
+        ),
+        keys = chord.keys,
+        modifiers = chord.modifiers
+    )
+
+internal fun Key.asChord(eventType: KeyEventType) = HotKeyTrigger.Chord(
+    keys = setOf(this),
+    modifiers = emptySet(),
+    eventType = eventType
+)

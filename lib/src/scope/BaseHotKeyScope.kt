@@ -27,18 +27,18 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package io.github.yoursvalentiine.hyperkey.scope
+package scope
 
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
-import io.github.yoursvalentiine.hyperkey.annotation.HotKeyDsl
-import io.github.yoursvalentiine.hyperkey.models.HotKey
-import io.github.yoursvalentiine.hyperkey.models.HotKeyTrigger
-import io.github.yoursvalentiine.hyperkey.models.KeyModifier
-import io.github.yoursvalentiine.hyperkey.models.RawChord
-import io.github.yoursvalentiine.hyperkey.models.RawSequence
-import io.github.yoursvalentiine.hyperkey.models.asChord
+import annotation.HotKeyDsl
+import models.HotKey
+import models.HotKeyTrigger
+import models.KeyModifier
+import models.RawChord
+import models.RawSequence
+import models.asChord
 
 internal typealias Action = (KeyEvent) -> Unit
 

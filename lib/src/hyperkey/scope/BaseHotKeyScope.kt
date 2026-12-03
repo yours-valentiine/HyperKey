@@ -27,18 +27,18 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package scope
+package hyperkey.scope
 
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
-import annotation.HotKeyDsl
-import models.HotKey
-import models.HotKeyTrigger
-import models.KeyModifier
-import models.RawChord
-import models.RawSequence
-import models.asChord
+import hyperkey.annotation.HotKeyDsl
+import hyperkey.models.HotKey
+import hyperkey.models.HotKeyTrigger
+import hyperkey.models.KeyModifier
+import hyperkey.models.RawChord
+import hyperkey.models.RawSequence
+import hyperkey.models.asChord
 
 internal typealias Action = (KeyEvent) -> Unit
 

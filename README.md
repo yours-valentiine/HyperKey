@@ -293,4 +293,4 @@ Key.A + Ctrl + Alt + Shift + Meta press { }
 
 ## AI assistance disclosure
 
-Parts of this code were generated with the assistance of [Claude](https://anthropic.com/claude) (Anthropic).
+Parts of this documentation were generated with the assistance of AI

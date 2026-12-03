@@ -27,9 +27,35 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package ui
+package hyperkey.ui
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import hyperkey.scope.HotKeyScope
+import hyperkey.utils.HotKeyMatcher
 
-fun Modifier.onHotKey(modifier: Modifier): Modifier =
-    this.then(modifier)
+@Composable
+fun rememberHotKeyModifier(
+    timeout: Long = 2000L,
+    hotkeys: HotKeyScope.() -> Unit
+): Modifier {
+    val currentHotKey by rememberUpdatedState(hotkeys)
+    val matcher = remember { HotKeyMatcher(timeout = timeout) }
+
+    return remember(matcher) {
+        Modifier
+            .onPreviewKeyEvent { event ->
+                val scope = HotKeyScope().apply(currentHotKey)
+                matcher.match(event = event, hotkeys = scope.hotkeys.filter { it.preview })
+            }
+            .onKeyEvent { event ->
+                val scope = HotKeyScope().apply(currentHotKey)
+                matcher.match(event = event, hotkeys = scope.hotkeys.filterNot { it.preview })
+            }
+    }
+}

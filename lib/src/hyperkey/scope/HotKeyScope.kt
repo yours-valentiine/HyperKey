@@ -27,14 +27,14 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package scope
+package hyperkey.scope
 
 import androidx.compose.ui.input.key.Key
-import annotation.HotKeyDsl
-import models.KeyModifier
-import models.RawChord
-import models.RawSequence
-import models.asChord
+import hyperkey.annotation.HotKeyDsl
+import hyperkey.models.KeyModifier
+import hyperkey.models.RawChord
+import hyperkey.models.RawSequence
+import hyperkey.models.asChord
 
 @HotKeyDsl
 class HotKeyScope : BaseHotKeyScope(hotkeys = mutableListOf()) {

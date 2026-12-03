@@ -27,7 +27,7 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package ui
+package hyperkey.ui
 
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
@@ -38,7 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import scope.HotKeyScope
+import hyperkey.scope.HotKeyScope
 
 @Composable
 fun HotKeyBox(

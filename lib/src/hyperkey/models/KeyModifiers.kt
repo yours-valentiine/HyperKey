@@ -27,48 +27,64 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package models
+package hyperkey.models
 
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
-import scope.Pressed
+import hyperkey.scope.Pressed
 
-operator fun Key.plus(key: Key): RawChord =
-    RawChord(
-        keys = setOf(this, key),
-        modifiers = emptySet()
+sealed class KeyModifier {
+    operator fun plus(key: Key): RawChord =
+        RawChord(keys = setOf(key), modifiers = setOf(this))
+
+    operator fun plus(mod: KeyModifier): RawChord =
+        RawChord(keys = emptySet(), modifiers = setOf(this, mod))
+
+    internal fun KeyModifier.asChord(eventType: KeyEventType) = HotKeyTrigger.Chord(
+        keys = emptySet(),
+        modifiers = setOf(this),
+        eventType = eventType
     )
 
-operator fun Key.plus(mod: KeyModifier): RawChord =
-    RawChord(keys = setOf(this), modifiers = setOf(mod))
+    infix fun andThen(key: Key): RawSequence =
+        RawSequence(
+            previewChord = listOf(
+                this.asChord(eventType = Pressed)
+            ),
+            keys = setOf(key),
+            modifiers = emptySet()
+        )
 
-infix fun Key.andThen(key: Key) = RawSequence(
-    previewChord = listOf(
-        this.asChord(eventType = Pressed)
-    ),
-    keys = setOf(key),
-    modifiers = emptySet()
-)
 
-infix fun Key.andThen(mod: KeyModifier) = RawSequence(
-    previewChord = listOf(
-        this.asChord(eventType = Pressed)
-    ),
-    keys = emptySet(),
-    modifiers = setOf(mod)
-)
+    infix fun andThen(mod: KeyModifier): RawSequence =
+        RawSequence(
+            previewChord = listOf(
+                this.asChord(eventType = Pressed)
+            ),
+            keys = emptySet(),
+            modifiers = setOf(mod)
+        )
 
-infix fun Key.andThen(chord: RawChord) =
-    RawSequence(
-        previewChord = listOf(
-            this.asChord(eventType = Pressed)
-        ),
-        keys = chord.keys,
-        modifiers = chord.modifiers
-    )
+    infix fun andThen(chord: RawChord): RawSequence =
+        RawSequence(
+            previewChord = listOf(
+                this.asChord(eventType = Pressed)
+            ),
+            keys = chord.keys,
+            modifiers = chord.modifiers
+        )
 
-internal fun Key.asChord(eventType: KeyEventType) = HotKeyTrigger.Chord(
-    keys = setOf(this),
-    modifiers = emptySet(),
-    eventType = eventType
-)
+    open fun expand(): Set<KeyModifier> = setOf(this)
+}
+
+object Ctrl : KeyModifier()
+object Alt : KeyModifier()
+object Shift : KeyModifier()
+object Meta : KeyModifier()
+
+object Hyper : KeyModifier() {
+    override fun expand(): Set<KeyModifier> = setOf(Ctrl, Alt, Shift, Meta)
+}
+
+fun Set<KeyModifier>.expand(): Set<KeyModifier> =
+    flatMap { it.expand() }.toSet()

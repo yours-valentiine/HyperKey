@@ -27,16 +27,16 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package utils
+package hyperkey.utils
 
 import androidx.compose.ui.input.key.*
-import models.Alt
-import models.Ctrl
-import models.HotKey
-import models.HotKeyTrigger
-import models.Meta
-import models.Shift
-import models.expand
+import hyperkey.models.Alt
+import hyperkey.models.Ctrl
+import hyperkey.models.HotKey
+import hyperkey.models.HotKeyTrigger
+import hyperkey.models.Meta
+import hyperkey.models.Shift
+import hyperkey.models.expand
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 

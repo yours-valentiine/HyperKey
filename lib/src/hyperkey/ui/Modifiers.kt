@@ -27,7 +27,9 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package annotation
+package hyperkey.ui
 
-@DslMarker
-annotation class HotKeyDsl
+import androidx.compose.ui.Modifier
+
+fun Modifier.onHotKey(modifier: Modifier): Modifier =
+    this.then(modifier)

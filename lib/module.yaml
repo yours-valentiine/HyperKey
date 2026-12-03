@@ -20,7 +20,7 @@ settings:
     enabled: true
   publishing:
     enabled: true
-    group: io.github.yoursvalentiine
+    group: io.github.yours-valentiine
     artifactId: hyperkey
     version: 0.2.0-beta03
     mavenCentral: enabled

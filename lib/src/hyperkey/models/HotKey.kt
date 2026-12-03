@@ -27,49 +27,12 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package models
+package hyperkey.models
 
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import scope.Pressed
+import hyperkey.scope.Action
 
-data class RawChord(
-    val keys: Set<Key>,
-    val modifiers: Set<KeyModifier>
-) {
-    operator fun plus(key: Key): RawChord =
-        RawChord(keys = keys + key, modifiers = modifiers)
-
-    operator fun plus(mod: KeyModifier): RawChord =
-        RawChord(keys = keys, modifiers = modifiers + mod)
-
-    infix fun andThen(key: Key) = RawSequence(
-        previewChord = listOf(
-            this.asChord(eventType = Pressed)
-        ),
-        keys = setOf(key),
-        modifiers = emptySet()
-    )
-
-    infix fun andThen(mod: KeyModifier) = RawSequence(
-        previewChord = listOf(
-            this.asChord(eventType = Pressed)
-        ),
-        keys = emptySet(),
-        modifiers = setOf(mod)
-    )
-
-    infix fun andThen(chord: RawChord) = RawSequence(
-        previewChord = listOf(
-            this.asChord(eventType = Pressed)
-        ),
-        keys = chord.keys,
-        modifiers = chord.modifiers
-    )
-
-    internal fun RawChord.asChord(eventType: KeyEventType) = HotKeyTrigger.Chord(
-        keys = keys,
-        modifiers = modifiers,
-        eventType = eventType
-    )
-}
+data class HotKey(
+    val trigger: HotKeyTrigger,
+    val preview: Boolean = false,
+    val action: Action
+)

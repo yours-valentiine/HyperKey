@@ -25,7 +25,7 @@ HotKeyBox(
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation("io.github.yoursvalentiine:hyperkey:0.2.0-beta02")
+    implementation("io.github.yoursvalentiine:hyperkey:0.2.0-beta03")
 }
 ```
 
@@ -293,4 +293,4 @@ Key.A + Ctrl + Alt + Shift + Meta press { }
 
 ## AI assistance disclosure
 
-Parts of this code were generated with the assistance of [Claude](https://anthropic.com/claude) (Anthropic).
+Parts of this documentation were generated with the assistance of AI
